@@ -1,0 +1,84 @@
+/* note-card 紧凑卡片样式 */
+
+.note-card {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  transition: transform 0.15s ease;
+}
+
+.note-card:active {
+  transform: scale(0.985);
+}
+
+/* 头部：类型标签 + 时间 */
+.note-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.note-card__type {
+  font-size: 11px;
+  color: #8B7355;
+  background-color: #F0EBE3;
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+
+.note-card__time {
+  font-size: 11px;
+  color: #C4C4C4;
+}
+
+/* 标题（单行） */
+.note-card__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3C3C3C;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 标签（最多 3 个 + 剩余数量） */
+.note-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tag-item {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-right: 6px;
+  font-size: 11px;
+  color: #8B7355;
+  background-color: #F0EBE3;
+  border-radius: 4px;
+}
+
+.tag-more {
+  font-size: 11px;
+  color: #9B9B9B;
+}
+
+/* 操作区 */
+.note-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #E8E2D6;
+}
+
+.action-btn {
+  padding: 4px 12px;
+}
+
+.action-btn:active {
+  opacity: 0.5;
+}

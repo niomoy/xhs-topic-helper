@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "note-card": "/components/note-card/note-card",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationBarTitleText": "历史记录"
+}

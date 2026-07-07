@@ -1,0 +1,12 @@
+{
+  "name": "xiaohongshu-note-bot",
+  "version": "1.0.0",
+  "description": "小红书选题助手 - AI 生成笔记",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

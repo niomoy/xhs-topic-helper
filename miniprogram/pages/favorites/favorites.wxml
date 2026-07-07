@@ -1,0 +1,27 @@
+<!-- 收藏夹页 -->
+<view class="page-container">
+
+  <!-- 列表 -->
+  <view wx:if="{{!isEmpty}}" class="notes-list">
+    <note-card
+      wx:for="{{notes}}"
+      wx:key="_id"
+      note="{{item}}"
+      showActions="{{true}}"
+      isFavorited="{{true}}"
+      bind:tap="onViewDetail"
+      bind:favorite="onFavorite"
+    />
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:else
+    icon="💛"
+    title="还没有收藏的选题"
+    description="遇到喜欢的选题就收藏起来吧"
+    buttonText="去创作"
+    buttonUrl="/pages/index/index"
+  />
+
+</view>

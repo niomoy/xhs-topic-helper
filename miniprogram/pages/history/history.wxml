@@ -1,0 +1,26 @@
+<!-- 历史记录页 -->
+<view class="page-container">
+
+  <!-- 列表 -->
+  <view wx:if="{{!isEmpty}}" class="notes-list">
+    <note-card
+      wx:for="{{notes}}"
+      wx:key="_id"
+      note="{{item}}"
+      showActions="{{true}}"
+      bind:tap="onViewDetail"
+      bind:delete="onDelete"
+    />
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:else
+    icon="📭"
+    title="还没有选题记录"
+    description="去创作你的第一篇吧"
+    buttonText="开始创作"
+    buttonUrl="/pages/index/index"
+  />
+
+</view>

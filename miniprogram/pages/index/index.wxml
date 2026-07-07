@@ -1,0 +1,84 @@
+<!-- 创作页 - 首页 -->
+<view class="page-container">
+  <!-- 标题区 -->
+  <view class="hero">
+    <text class="hero-title">小红书选题助手</text>
+    <text class="hero-desc">输入领域，AI 帮你生成爆款笔记</text>
+  </view>
+
+  <!-- 表单区 -->
+  <view class="form-section card">
+
+    <!-- 领域分类 -->
+    <view class="form-group">
+      <text class="form-label">创作领域</text>
+      <input
+        class="input-line"
+        style="color:#3C3C3C;"
+        placeholder="例如：母婴、穿搭、美食..."
+        placeholder-style="color:#C4C4C4;"
+        value="{{category}}"
+        data-field="category"
+        bindinput="onInputChange"
+        adjust-position="{{true}}"
+        cursor-spacing="{{12}}"
+      />
+    </view>
+
+    <!-- 笔记类型 -->
+    <view class="form-group">
+      <text class="form-label">笔记类型</text>
+      <scroll-view class="type-scroll" scroll-x enable-flex>
+        <view
+          wx:for="{{noteTypes}}"
+          wx:key="value"
+          class="type-tag {{selectedNoteType === item.value ? 'type-tag--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onNoteTypeSelect"
+        >
+          {{item.label}}
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 目标人群 -->
+    <view class="form-group">
+      <text class="form-label">目标人群</text>
+      <input
+        class="input-line"
+        style="color:#3C3C3C;"
+        placeholder="例如：新手妈妈、上班族、学生党..."
+        placeholder-style="color:#C4C4C4;"
+        value="{{targetAudience}}"
+        data-field="targetAudience"
+        bindinput="onInputChange"
+        adjust-position="{{true}}"
+        cursor-spacing="{{12}}"
+      />
+    </view>
+
+    <!-- 补充关键词 -->
+    <view class="form-group">
+      <text class="form-label">补充关键词</text>
+      <text class="form-label-hint">（可选）</text>
+      <input
+        class="input-line"
+        style="color:#3C3C3C;"
+        placeholder="例如：宝宝辅食、春季穿搭..."
+        placeholder-style="color:#C4C4C4;"
+        value="{{keywords}}"
+        data-field="keywords"
+        bindinput="onInputChange"
+        adjust-position="{{true}}"
+        cursor-spacing="{{12}}"
+      />
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-btn-wrap">
+    <button class="btn-primary" bindtap="onGenerate">
+      🚀 灵感发射
+    </button>
+  </view>
+</view>

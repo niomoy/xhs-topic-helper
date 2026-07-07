@@ -1,0 +1,31 @@
+<!-- note-card 紧凑卡片组件 -->
+<view class="note-card card" bindtap="onTap" wx:if="{{note}}">
+
+  <!-- 顶部：类型标签 + 时间 -->
+  <view class="note-card__header">
+    <text class="note-card__type">{{note.noteType}}</text>
+    <text class="note-card__time">{{timeText}}</text>
+  </view>
+
+  <!-- 标题（单行截断） -->
+  <text class="note-card__title">{{note.title}}</text>
+
+  <!-- 标签（仅显示前 5 个） -->
+  <view class="note-card__tags" wx:if="{{note.tags && note.tags.length}}">
+    <text class="tag-item">#{{note.tags[0]}}</text>
+    <text class="tag-item" wx:if="{{note.tags[1]}}">#{{note.tags[1]}}</text>
+    <text class="tag-item" wx:if="{{note.tags[2]}}">#{{note.tags[2]}}</text>
+    <text class="tag-more" wx:if="{{note.tags.length > 3}}">+{{note.tags.length - 3}}</text>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="note-card__actions" wx:if="{{showActions}}">
+    <view class="action-btn" catchtap="onFavorite">
+      <text>{{isFavorited ? '❤️' : '🤍'}}</text>
+    </view>
+    <view class="action-btn" catchtap="onDelete">
+      <text>🗑️</text>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,6 @@
+/* 历史记录页样式 */
+
+.notes-list {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-lg);
+}

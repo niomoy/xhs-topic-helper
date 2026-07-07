@@ -1,0 +1,54 @@
+<!-- 笔记详情页 -->
+<view class="page-container">
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="detail-content">
+
+    <!-- 封面建议 -->
+    <view class="card">
+      <text class="section-icon">📷</text>
+      <text class="section-title">封面建议</text>
+      <text class="section-text">{{note.coverDescription}}</text>
+    </view>
+
+    <!-- 标题 -->
+    <view class="card">
+      <text class="section-icon">📝</text>
+      <text class="section-title">推荐标题</text>
+      <text class="section-text title-text">{{note.title}}</text>
+    </view>
+
+    <!-- 钩子文案 -->
+    <view class="card">
+      <text class="section-icon">🪝</text>
+      <text class="section-title">钩子文案</text>
+      <text class="section-text hook-text">{{note.hook}}</text>
+    </view>
+
+    <!-- 正文 -->
+    <view class="card">
+      <text class="section-icon">📄</text>
+      <text class="section-title">正文内容</text>
+      <rich-text wx:if="{{htmlContent}}" class="content-text" nodes="{{htmlContent}}"></rich-text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags-wrap" wx:if="{{note.tags.length}}">
+      <text class="tag-item" wx:for="{{note.tags}}" wx:key="*this">#{{item}}</text>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="detail-action">
+      <view class="btn-secondary" bindtap="onToggleFavorite">
+        {{note.isFavorited ? '❤️ 取消收藏' : '🤍 收藏'}}
+      </view>
+      <view class="btn-secondary" bindtap="onCopy">
+        📋 复制正文
+      </view>
+    </view>
+
+  </view>
+</view>
