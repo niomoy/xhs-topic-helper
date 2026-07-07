@@ -30,7 +30,8 @@
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#F5F2EB",
     "navigationBarTitleText": "选题助手",
-    "navigationBarTextStyle": "black"
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "default"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

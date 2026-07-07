@@ -1,4 +1,6 @@
 <!-- 创作页 - 首页 -->
+<image class="bg-image" src="/images/beijing.jpg" mode="aspectFill" />
+<view class="bg-overlay"></view>
 <view class="page-container">
   <!-- 标题区 -->
   <view class="hero">

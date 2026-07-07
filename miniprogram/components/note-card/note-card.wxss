@@ -35,13 +35,14 @@
 .note-card__title {
   display: block;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 400;
   color: #3C3C3C;
   margin-bottom: 8px;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  letter-spacing: 1px;
 }
 
 /* 标签（最多 3 个 + 剩余数量） */

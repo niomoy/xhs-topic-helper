@@ -8,16 +8,19 @@
 
 .hero-title {
   display: block;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 400;
   color: #3C3C3C;
   margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+  letter-spacing: 2px;
 }
 
 .hero-desc {
   display: block;
   font-size: 13px;
-  color: #9B9B9B;
+  color: #6B6B6B;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.8);
 }
 
 /* 表单区域 */

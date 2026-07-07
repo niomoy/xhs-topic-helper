@@ -1,4 +1,6 @@
 <!-- 收藏夹页 -->
+<image class="bg-image" src="/images/beijing.jpg" mode="aspectFill" />
+<view class="bg-overlay"></view>
 <view class="page-container">
 
   <!-- 列表 -->
