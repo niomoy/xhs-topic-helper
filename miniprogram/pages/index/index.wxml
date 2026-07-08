@@ -4,7 +4,19 @@
 <view class="page-container">
   <!-- 标题区 -->
   <view class="hero">
-    <text class="hero-title">小红书选题助手</text>
+    <view class="logo-area" hover-class="logo-area--active" hover-stay-time="700">
+      <view class="hero-logo-wrap">
+        <image class="hero-logo" src="/images/logo.svg" mode="aspectFit" />
+      </view>
+      <!-- 火花 -->
+      <view class="spark s1"></view>
+      <view class="spark s2"></view>
+      <view class="spark s3"></view>
+      <view class="spark s4"></view>
+      <view class="spark s5"></view>
+      <view class="spark s6"></view>
+    </view>
+    <text class="hero-title">灵感发射站</text>
     <text class="hero-desc">输入领域，AI 帮你生成爆款笔记</text>
   </view>
 

@@ -30,10 +30,19 @@ Page({
       { label: '开箱体验', value: '开箱体验' },
       { label: '经验分享', value: '经验分享' }
     ],
-    selectedNoteType: ''
+    selectedNoteType: '',
+    logoBouncing: false
   },
 
   onLoad() {},
+
+  // 点击 Logo 弹跳
+  onLogoTap() {
+    this.setData({ logoBouncing: true })
+    setTimeout(() => {
+      this.setData({ logoBouncing: false })
+    }, 600)
+  },
 
   // 监听输入
   onInputChange(e) {

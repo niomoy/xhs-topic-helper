@@ -2,8 +2,105 @@
 
 /* 顶部标题区 */
 .hero {
-  padding: 24px 0 20px;
+  padding: 40px 0 20px;
   text-align: center;
+}
+
+.logo-area {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+}
+
+.hero-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+
+.hero-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 悬停/触摸弹跳 */
+.logo-area--active .hero-logo-wrap {
+  animation: rocketBounce 0.7s ease;
+}
+
+/* ===== 小火花 ===== */
+.spark {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #C4A882;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* 火花弹射动画 */
+@keyframes sparkFly1 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% - 30px), calc(-50% - 25px)) scale(1.2); }
+  100% { opacity: 0; transform: translate(calc(-50% - 50px), calc(-50% - 40px)) scale(0); }
+}
+
+@keyframes sparkFly2 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% + 30px), calc(-50% - 20px)) scale(1.2); }
+  100% { opacity: 0; transform: translate(calc(-50% + 50px), calc(-50% - 35px)) scale(0); }
+}
+
+@keyframes sparkFly3 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% - 20px), calc(-50% + 30px)) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% - 35px), calc(-50% + 45px)) scale(0); }
+}
+
+@keyframes sparkFly4 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% + 25px), calc(-50% + 28px)) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + 40px), calc(-50% + 42px)) scale(0); }
+}
+
+@keyframes sparkFly5 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% - 35px), calc(-50% + 5px)) scale(0.9); }
+  100% { opacity: 0; transform: translate(calc(-50% - 55px), calc(-50% + 10px)) scale(0); }
+}
+
+@keyframes sparkFly6 {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+  30%  { opacity: 1; transform: translate(calc(-50% + 35px), calc(-50% - 5px)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + 55px), calc(-50% - 8px)) scale(0); }
+}
+
+/* 激活时火花飞溅 */
+.logo-area--active .spark { animation-duration: 0.7s; animation-timing-function: ease-out; animation-fill-mode: forwards; }
+.logo-area--active .s1 { animation-name: sparkFly1; animation-delay: 0.05s; }
+.logo-area--active .s2 { animation-name: sparkFly2; animation-delay: 0.08s; }
+.logo-area--active .s3 { animation-name: sparkFly3; animation-delay: 0.1s; }
+.logo-area--active .s4 { animation-name: sparkFly4; animation-delay: 0.12s; }
+.logo-area--active .s5 { animation-name: sparkFly5; animation-delay: 0.06s; }
+.logo-area--active .s6 { animation-name: sparkFly6; animation-delay: 0.09s; }
+
+/* 火箭弹跳动画 */
+@keyframes rocketBounce {
+  0%   { transform: translateY(0) scale(1); }
+  20%  { transform: translateY(-20px) scale(1.05); }
+  40%  { transform: translateY(0) scale(0.95); }
+  60%  { transform: translateY(-8px) scale(1.02); }
+  80%  { transform: translateY(0) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.hero-logo--bounce {
+  animation: rocketBounce 0.6s ease;
 }
 
 .hero-title {
