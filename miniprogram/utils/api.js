@@ -14,6 +14,7 @@ function request(method, data) {
       url: FC_URL,
       method: method,
       data: data,
+      timeout: 120000,         // AI 生成可能需要 30-60 秒
       header: {
         'Content-Type': 'application/json'
       },
@@ -28,10 +29,18 @@ function request(method, data) {
         }
       },
       fail: (err) => {
-        reject({
-          code: -1,
-          message: '网络连接失败，请检查网络后重试'
-        })
+        // 区分超时和网络错误
+        if (err.errMsg && err.errMsg.indexOf('timeout') !== -1) {
+          reject({
+            code: -1,
+            message: 'AI 思考时间较长，请检查网络后重试'
+          })
+        } else {
+          reject({
+            code: -1,
+            message: '网络连接失败，请检查网络后重试'
+          })
+        }
       }
     })
   })
